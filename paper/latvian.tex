@@ -1,0 +1,27 @@
+\subsection{The Latvian boundary}
+
+Latvian letters are unitary operations followed by unread projective measurements, or finite compositions of these; their channels are unital and trace preserving. All outcomes continue, with acceptance only at the end. This differs from KW's halting measurement. The following short boundary result does not decide Latvian values or isolation.
+
+\begin{proposition}[unital boundary bound]\label{prop:latvian-bound}
+Let $\Phi$ be a unital trace-preserving completely positive map on $D$-dimensional matrices, $\rho$ a density matrix and $0\le E\le I$. Put $f_n=\operatorname{tr}(E\Phi^n(\rho))$. The Ces\`aro state $\sigma=\lim_NN^{-1}\sum_{n=1}^N\Phi^n(\rho)$ exists and
+\[
+ \rho\le\operatorname{rank}(\sigma)\sigma,\qquad
+ 1-f_0\le\operatorname{rank}(\sigma)
+ \lim_N\frac1N\sum_{n=1}^N(1-f_n).
+\]
+Consequently the least dimension of a Latvian automaton satisfying $f(\eps)=0$ and $f(a^n)\ge1-\varepsilon$ for all $n\ge1$, for $0<\varepsilon\le1$, is exactly $\lceil1/\varepsilon\rceil$, allowing algebraic data. In particular the exact unary zero/one nonempty-word acceptance function cannot be preserved in finite Latvian dimension.
+\end{proposition}
+\begin{proof}
+The Schwarz inequality, unitality and trace preservation make $\Phi$ a Hilbert--Schmidt contraction. For a contraction on a finite-dimensional Hilbert space, its fixed space equals its adjoint's fixed space: equality in the norm bound for a fixed vector gives $\Phi^*\Phi x=x$, hence $\Phi^*x=x$, and conversely. The orthogonal complement is $\operatorname{range}(I-\Phi)$. Ces\`aro averages converge on it by telescoping, proving existence of $\sigma$ and $\Phi(\sigma)=\sigma$.
+
+Write $\Phi(X)=\sum_jK_jXK_j^*$. Both $\sum K_j^*K_j$ and $\sum K_jK_j^*$ equal $I$. Expanding squared commutators gives
+\[
+ \sum_j\|K_j\sigma-\sigma K_j\|_F^2
+ =2\operatorname{tr}(\sigma^2)-2\operatorname{tr}(\sigma\Phi(\sigma))=0.
+\]
+Every Kraus operator therefore commutes with $\sigma$, its kernel projection $P$ and pseudoinverse $H=\sigma^+$. These last two matrices are fixed by $\Phi^*$. Pairing with the Ces\`aro limit gives $\operatorname{tr}(P\rho)=\operatorname{tr}(P\sigma)=0$, so positivity supports $\rho$ on $\operatorname{supp}\sigma$. Likewise $\operatorname{tr}(H\rho)=\operatorname{tr}(H\sigma)=r=\operatorname{rank}\sigma$. On this support, $Z=\sigma^{-1/2}\rho\sigma^{-1/2}$ is positive with trace $r$, hence $Z\le rI$. This proves $\rho\le r\sigma$. Pair with $I-E$ to get the displayed probability inequality. A fixed left marker is absorbed into $\rho$ and a right-marker channel into $E$ by its adjoint.
+
+If every $f_n\ge1-\varepsilon$ for $n\ge1$, the inequality gives $f_0\ge1-D\varepsilon$, so $f_0=0$ requires $D\ge1/\varepsilon$. Conversely start on the first basis state, apply the $D$-dimensional Fourier matrix then complete basis dephasing at each letter, and finally accept all states except the first. The first letter produces $I/D$, which stays fixed; therefore $f_0=0$ and $f_n=1-1/D$ for every $n\ge1$. Taking $D=\lceil1/\varepsilon\rceil$ is sharp. Fourier entries are algebraic. If $D$ is a perfect square, a rational Householder reflection sending the first basis vector to the rational uniform unit vector gives the same sharp example with real rational gates.
+\end{proof}
+
+The fixed-point commutant structure is due to Kribs \cite[Theorem~2.1]{Kri03}; the $D$-version of the domination inequality is known in substance from the finite-dimensional Pimsner--Popa index formula, as presented by Gao and Rouz\'e \cite[Section~2.2, (17)--(18)]{GR22}. The rank argument above is elementary. The saturating Fourier-and-dephasing automaton is already the base case $M^{(1)}$ of Mereghetti, Palano and Raucci \cite[Section~3]{MPR23}, adapted there from Ambainis et al.\ \cite{ABG06}; we claim no novelty for that example or the operator structure. The automaton lower bound supplies the matching least dimension. General Latvian value computability and both isolation decisions remain open here.

@@ -1,0 +1,7 @@
+local_transducer_vs_independent_global_successor: 1641
+honest_emissions_actual_register_updates: 4
+dishonest_length_guesses_or_single_cell_mutations: 260
+closed_selector_inverse_and_weight_identities: 2274
+planted_wrong_length_detected: True
+Failures: 0
+Finite exact checks only; no universal interpreter, full KW matrix compiler or halting oracle was instantiated.

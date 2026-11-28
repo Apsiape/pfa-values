@@ -1,0 +1,198 @@
+\section{The one-way measure-many spectrum}\label{sec:kw-spectrum}
+
+We work over real rational coordinates for the lower construction. All vectors below are unnormalized live vectors: a rejected squared norm is probability already lost, and is never divided out. A phase is an orthogonal coordinate block in one finite Hilbert space, not an observed classical state. The right endmarker rejects all residual live mass.
+
+\subsection{A projection compiler}
+
+\begin{lemma}[rational completion and binary control]\label{lem:kw-completion}
+Suppose finitely many logical letters have rational continuing maps $T$ and accepting and rejecting effects $Q,R$, where $T^tT,Q,R$ are rational orthogonal projections with sum $I$. They are realizable by rational orthogonal KW gates with three fixed coordinate outcomes, in total dimension three times the live dimension. With $m$ logical letters, $m$ tagged live copies give an exactly value-preserving binary realization. Its continuing blocks are a finite-order permutation and a partial isometry.
+\end{lemma}
+\begin{proof}
+Stack $T,Q,R$ in three output blocks. The resulting columns are rational and orthonormal. Any rational orthonormal frame extends rationally to an orthogonal matrix: after earlier columns have been sent to the corresponding coordinate vectors, send the next unit column $v$ to $e_j$ by the reflection
+\[
+ I-2\frac{(v-e_j)(v-e_j)^t}{\|v-e_j\|^2},
+\]
+or the identity if $v=e_j$. This reflection fixes earlier columns. Inverting the product completes the original frame. The three output blocks are measured as continue, accept and reject. A separate right gate swaps live and rejecting coordinates.
+
+For binary control, letter $0$ cycles the $m$ tagged copies. Letter $1$ applies logical letter $j$ on copy $j$, retaining its copy label on continuation and using orthogonal outcome blocks for different copies. Start in copy zero. Every binary word decodes to the successive logical letters named by the copy at each $1$; trailing $0$'s do not accept. Conversely, cyclic shifts reach every desired next letter. Thus the word probabilities, and their suprema, agree. The $0$ block is a permutation and the $1$ block is a direct sum of partial isometries. Apply the preceding completion once to these binary blocks.
+\end{proof}
+
+Fix a finite directed graph with distinct start and terminal vertices. The terminal is reachable and has no outgoing edge except a padding loop $\gamma I$. Each edge $e$ carries a rational $d\times d$ matrix $A_e$ of norm at most a rational $0<\gamma<1$. Fix $0\ne\xi\in\Q^d$ and a rational unit vector $u$. Products are chronological, last factor on the left. For start-to-terminal paths set
+\[
+ L_w=\operatorname{span}(A_w\xi),\qquad
+ p=\sup_w\|P_{L_w}u\|^2,
+\]
+with $P_{\{0\}}=0$. Scalar padding does not change any nonzero ray.
+
+\begin{theorem}[graph projections]\label{thm:projection}
+From these data one effectively constructs a rational KW automaton with basis start and value
+\begin{equation}\label{eq:projection-value}
+ V=\gamma^4+(1-\gamma^4)p.
+\end{equation}
+Its size is bounded in terms of the graph size and $d$, independently of the rational coefficients. It can be binary with the continuing-block forms of \cref{lem:kw-completion}.
+\end{theorem}
+
+\begin{proof}
+The reset phase has coordinates $(r,x)\in\mathbb R\oplus\mathbb R^d$, initially on the basis reservoir axis $r$. At reset allow plane rotations and a start letter which projects $x$ onto $\operatorname{span}\xi$, retains $r$, and moves to the start vertex. At a vertex the coordinates are again $(r,x)$. Selecting edge $e$ embeds them as $(r,x,0)$ in a write phase $(r,x,y)$. Allow rotations on $(r,y)$, protecting $x$. The check projects $(x,y)$ onto the graph of $A=A_e$ and moves to an erase phase. There allow rotations on $(r,x)$, protecting $y$. Commit rejects the old $x$ and relabels $y$ as the register at the destination. A terminal read accepts $uu^t x$, rejects its orthogonal complement in $x$, and continues $r$ alone to reset. No other operation accepts. Every letter rejects every phase other than its specified source. Consequently wrong-phase words and incomplete final rounds cannot add acceptance.
+
+The graph projector is rational:
+\[
+ C(C^tC)^{-1}C^t,\qquad C=\begin{pmatrix}I\\ A\end{pmatrix}.
+\]
+Each continuing block is an isometry after a projection, and its accepting, rejecting and continuing effects are orthogonal rational projections. Thus \cref{lem:kw-completion} realizes the specified instrument with ordinary KW gates.
+
+For each allowed plane use the single rotation with cosine $3/5$ and sine $4/5$. Its positive powers are dense in the plane rotation group. Indeed if $(3+4i)/5$ were a root of unity, its sum with its inverse, $6/5$, would be a rational algebraic integer, an impossibility. An irrational rotation has dense powers: the pigeonhole principle supplies nonzero multiples arbitrarily close to zero modulo a turn, and successive multiples of such a small angle give arbitrarily fine circle nets. Plane rotations generate the norm-preserving changes of a vector in each allowed coordinate space by successive elimination of coordinates. A finite sequence of ideal rotations is therefore approximable by finite words in our actual rational letters. We use this only for lower bounds, by continuity of finite products and squared norms. Upper bounds allow arbitrary rotations.
+
+At one check write the unique orthogonal decomposition
+\begin{align}
+ (x,y)&=(v,Av)+(-A^th,h),\notag\\
+ v&=x+A^th,\qquad y=Ax+(I+AA^t)h,\notag\\
+ x_{\rm next}&=Ax+AA^th.\label{eq:writer-check}
+\end{align}
+The rejection there is $e^2=\|h\|^2+\|A^th\|^2$. Put
+\[
+ f=\frac{\gamma^2}{\sqrt{1+\gamma^2}},\qquad
+ S=\frac{f^2}{1-\gamma^2}=\frac{\gamma^4}{1-\gamma^4}.
+\]
+Diagonalizing $AA^t$ gives $\|AA^th\|\le fe$, since $t^2/(1+t)$ increases on $[0,\gamma^2]$. Let $\widehat x_m$ be the exact edge product from the actual post-start vector $s\xi$. Expanding \eqref{eq:writer-check} along a path of $m$ edges and applying Cauchy--Schwarz gives
+\begin{equation}\label{eq:writer-cost}
+ \|x_m-\widehat x_m\|
+ \le f\sum_{j=1}^m\gamma^{m-j}e_j
+ \le\sqrt S\left(\sum_{j=1}^m e_j^2\right)^{1/2}.
+\end{equation}
+Hence a completed round ending on ray $L=L_w$, with terminal register $x$, acceptance $a$ and total rejection $b$, obeys
+\begin{equation}\label{eq:absorption-form}
+ a+b\ge\|x\|^2+\frac{\operatorname{dist}(x,L)^2}{S}
+ =x^tD_Lx,\qquad D_L=I+\frac{I-P_L}{S}.
+\end{equation}
+Any start or erase rejection only increases the left side. Cauchy--Schwarz in the $D_L$ inner product bounds the accepted fraction by
+\[
+ \frac{|u^tx|^2}{x^tD_Lx}\le u^tD_L^{-1}u
+ =\|P_Lu\|^2+\gamma^4(1-\|P_Lu\|^2).
+\]
+Every round thus satisfies $a\le V(a+b)$ for the right side of \eqref{eq:projection-value}. Summing over all completed rounds of a finite word proves its acceptance is at most $V$.
+
+For sharpness fix a path and append $l\ge1$ padding edges. Define
+\[
+ S_l=f^2\sum_{j=0}^{l-1}\gamma^{2j},\qquad
+ D_l=I+(I-P_L)/S_l.
+\]
+For padding write $\eta_i=\sqrt{1+\gamma^2}h_i$. A terminal displacement $z$ is produced by
+\[
+ \eta_i=\frac{f\gamma^{l-i}}{S_l}z,
+ \qquad f\sum_i\gamma^{l-i}\eta_i=z,
+ \qquad \sum_i\|\eta_i\|^2=\|z\|^2/S_l.
+\]
+Take $x=D_l^{-1}u$ and $z=x-P_Lx$. Choose the initial scalar so that the exact padded trajectory ends at $P_Lx$; this is possible on a nonzero ray, and when $L=0$ take scalar zero. On the original path write honestly, then use these padding displacements. Erase the old register into its reservoir with zero erase loss.
+
+These finitely many planned vectors can all be multiplied by one sufficiently small $\tau>0$. Choose it so that planned rejection before read is below $1/4$, every protected register plus requested scratch has squared norm below $1/2$, and the initial register has squared norm below $1/2$. The remaining total norm before read is above $3/4$. At each write there is consequently enough norm in reservoir plus scratch to produce the requested scratch while protecting the register; at each erase rotate its allowed coordinates onto their reservoir axis. Induction realizes the entire finite ideal plan. Scaling preserves its absorption ratio and leaves positive total absorption $h_0$. Its ratio is
+\[
+ \|P_Lu\|^2+\frac{S_l}{1+S_l}(1-\|P_Lu\|^2).
+\]
+Read leaves exactly the reset reservoir ray. Repeating this plan $N$ times gives this ratio multiplied by $1-(1-h_0)^N$. For each fixed $N$ approximate all its ideal rotations by actual finite-letter words. First let $N$ increase, then $l$ increase, and finally take the supremum over paths. Since $S_l\to S$, this proves \eqref{eq:projection-value}, including zero rays. The binary conversion and size bound follow from \cref{lem:kw-completion}.
+\end{proof}
+
+\begin{lemma}[general accepting effect]\label{lem:effect-projection}
+In the preceding proof replace terminal acceptance by $x^tFx$, where $0\le F\le I$, retaining total terminal absorption $\|x\|^2$ and the same reset ray. For a fixed path ray $L$ every round ratio is at most
+\[
+ \lambda_{\max}(D_L^{-1/2}FD_L^{-1/2}).
+\]
+Arbitrary terminal padding makes this bound sharp in the finite-word supremum.
+\end{lemma}
+\begin{proof}
+The paid-error estimate \eqref{eq:absorption-form} is independent of the read. In matrix form, put $z=(s,h_1,\ldots,h_m)$ and write the terminal register as $x=\Phi z$ by \eqref{eq:writer-check}, with initial vector $s\xi$. Its terminal norm plus check costs is $z^tGz$, where
+\[
+ G=\Phi^t\Phi+\operatorname{diag}(0,I+A_1A_1^t,\ldots,I+A_mA_m^t).
+\]
+The cost estimate states $\Phi^tD_L\Phi\preceq G$. Since $\Phi$ vanishes on $\ker G$, restrict its domain to $(\ker G)^\perp$ and let $G^{-1}$ denote the inverse of $G$ on that subspace. There the cost inequality is equivalent to
+\[
+ \Phi G^{-1}\Phi^t\preceq D_L^{-1},
+\]
+since $D_L^{1/2}\Phi G^{-1/2}$ is a contraction. This is the effect-independent matrix inequality; equivalently maximize $x^tFx/x^tD_Lx$ to obtain the stated eigenvalue bound. For the lower bound replace $D_L$ by $D_l$, choose a maximizing nonzero $x$, and use exactly the minimum-energy padding, scaling, erasure, repetition and finite-rotation approximation from the preceding proof. The maximum eigenvalues converge as $S_l\to S$. This also proves the assertion when $L=0$. A realization of the read as a rational projection on a larger space, when needed, is supplied explicitly below; no rational Kraus factorization of an arbitrary effect is being assumed.
+\end{proof}
+
+\subsection{A finite graph which checks an emitting computation}\label{sec:history-graph}
+
+We specify the finite transduction and the homogeneous linear updates. Fix a deterministic tape machine $M$ which, at designated emit times, has a nonempty least-significant-first dyadic bit field on a track, bounded by delimiters and blank outside it. Multiple fields are allowed. Its finite alphabet includes all tracks and a marked-head symbol $[q,a]$ for each state $q$ and cell symbol $a$. A row is a nonempty finite cell string with exactly one marked head. Every successor row has one additional exterior blank cell on each side.
+
+The emitter convention imposes no computational restriction. On a work track simulate a program. When it outputs a finite dyadic string, copy that string to a separate track, erase the previous field and place its two delimiters, then enter the designated emit state. A scan between stored delimiters performs copying and erasure; returning to those delimiters and extending them by one cell uses only finitely many tape states. Leave the emit state on the next step and resume simulation. A single fixed universal simulator carries the program as initial tape data. We use a universal Turing machine that simulates any machine step by step \cite{Tur36,Min67}; \cref{lem:universal} uses the same fact in its halting form. It does not require a separate transition table for each target. Only the finite initial row changes. No explicit small universal transition table or numerical dimension is claimed.
+
+Here is a complete local successor rule. For three adjacent cells $(a,b,c)$, use the tape transition of any marked center to replace its tape symbol by the symbol written; otherwise keep the center symbol. Put the next head and state on the center if its old head stays there, the left head moves right, or the right head moves left. If none of these occurs the center is unmarked. The exactly-one-head scan makes these alternatives disjoint; reject an undefined marked transition. Blank exterior cells have no head. To transduce an old row of length $L$, start with two virtual blank cells, read old cells left to right, and emit the updated center whenever its right neighbor has arrived. After the last old cell feed two further virtual blanks. The emitted centers are precisely positions $-1,0,\ldots,L$, the desired expanded successor. The finite control stores the last two cells, the head count $0,1,\text{error}$, and whether the row is nonempty. On the separator require count one, flush the two blanks and emit a separator. Thus the transducer has a finite explicitly specified state set and transition rule. A finite automaton also checks the emit-state and output-field format of a final row.
+
+Assign every cell and the separator $\#$ distinct digits in $\{1,\ldots,g-2\}$. Positive digits give injective base-$g$ codes of all finite strings, including their lengths. Use homogeneous registers $(c,U,V)$, initially
+\[
+ \xi=(1,0,\code(C_0\#)).
+\]
+While scanning each reported ordinary row, append its actual digits to $U$ and its transduced successor digits to $V$. Appending digit $h$ means $X\leftarrow gX+hc$; a bounded output string is the corresponding composition. The transducer state is a graph vertex, and every legal transition is one rational linear edge. After reported rows $R_0,\ldots,R_{j-1}$, $U$ codes their concatenation with separators, and $V$ codes $C_0\#$ followed by their reported successors. This is an identity even when the rows are false.
+
+A final-header edge enters a mode allowing a unary length guess $L$, each unary edge replacing $V$ by $V/g$. Close by mapping $(c,U,V)$ to $(c,E,z)=(c,V-U,0)$. Scan the final row $W$ including its separator, requiring exactly one emit head and the regular output format. For each digit $h$ update $E\leftarrow gE-hc$, and for each output bit $d$ update $z\leftarrow(z+dc)/2$. These are again linear homogeneous updates with finite control. If $m=|W|$ and $V_0$ is the integer before the divisions, the actual final discrepancy is
+\begin{equation}\label{eq:history-discrepancy}
+ E=g^{m-L}V_0-\code(U_{\rm string}W).
+\end{equation}
+The unscaled homogeneous coordinate remains $c=1$.
+
+\begin{lemma}[discrepancy gap]\label{lem:history-gap}
+The final discrepancy is zero exactly for the genuine history from $C_0$ with the correct final-row length guess. Every other eligible history has $|E|\ge1/g$.
+\end{lemma}
+\begin{proof}
+If $m>L$, the first term in \eqref{eq:history-discrepancy} is an integer divisible by $g$, and the second has a positive final digit less than $g$, so their difference is a nonzero integer. If $m<L$ put $k=L-m$. When $k$ does not exceed the digit length of $V_0$, the fractional part of $V_0/g^k$ is at least $1/g$ and at most $(g-2)/(g-1)$. Its distance from any integer is therefore at least $1/g$. For larger $k$, the quotient is positive and below $1/g$, while the subtracted integer is at least one, giving the same bound. If $m=L$, the discrepancy is an integer. Its vanishing equates the complete two strings. Distinct separators then imply $R_0=C_0$ and equality of every later row to the preceding row's transduced successor, including the final row. This includes $j=0$, when just $W=C_0\#$ is compared. Conversely a genuine history with $L=m$ makes the strings identical.
+\end{proof}
+
+For an integer $D\ge1$ a final linear edge delivers
+\[
+ (z,c-z,gDE).
+\]
+Supply also a zero final edge, so the terminal is always reachable, and only the scalar padding loop leaves it. Scale each raw edge $B$ by the positive rational $\gamma/(1+\sum_{ij}|B_{ij}|)$. Its norm is then at most $\gamma$ and its direction is unchanged. All updates and the graph are fixed in size. For an honest output $z\in[0,1)$ the squared overlap against $u=e_1$ is
+\[
+ H(z)=\frac{z^2}{z^2+(1-z)^2}.
+\]
+For a false eligible report, $0\le z<1$ and $|gDE|\ge D$, so the overlap is at most $1/(1+D^2)$. The graph has no tests on the numerical values of its registers.
+
+For $r$ output fields use accumulators $z_1,\ldots,z_r$, with finite control identifying the current field. Each eligible report still has $0\le z_j<1$. Final rays of the form $(z_1,\ldots,z_r,gDE,0)$ have false-history overlap at most $r/(r+D^2)$ against any unit analyzer supported in the first $r$ coordinates: Cauchy--Schwarz bounds its numerator by $\sum z_j^2\le r$. This variant uses $r+2$ logical coordinates, padding the ordinary $(c,U,V)$ phase with zeros.
+
+\paragraph{A concrete emitting instance.}
+Take tape alphabet $\{B,0,1\}$, states $P,Q,E$, initial row $[P,B]$, and transitions
+\[
+ \delta(P,B)=(Q,1,+1),\quad
+ \delta(Q,B)=(E,0,0),\quad
+ \delta(E,0)=(P,0,+1).
+\]
+State $E$ emits. Here the output field is the block of $0$'s and $1$'s in the row (format $B^*[01]^+B^*$), without delimiters. Rows expand as above, and emit rows at times $2,5,8,\ldots$ carry the LSB-first strings $10,1010,101010,\ldots$, hence
+\[
+ z_k=\frac{1-4^{-k}}3\longrightarrow\frac13.
+\]
+Number the three unmarked symbols by $1,2,3$, and the nine marked symbols by $4,\ldots,12$, with $[P,B]=4$, $[Q,B]=7$, $[E,B]=10$; let $\#=13$ and $g=15$. Then $\code(C_0\#)=73$. The preceding transition rule and digit-update rules specify the graph without a hidden interpreter oracle. With $D=4$, $\gamma=1/2$ the honest overlap supremum is $H(1/3)=1/5>1/17$, so \cref{thm:projection} gives value $1/16+(15/16)(1/5)=1/4$. The first three path values are $5/32$, $521/2336$ and $1781/7328$. The accompanying exact check uses this example; the general proof is \cref{lem:history-gap} and does not depend on it.
+
+\subsection{Every left-c.e.\ real, with fixed dimension}
+
+\begin{theorem}[one-way KW spectrum]\label{thm:kw-spectrum}
+The values of rational one-way KW automata are exactly the left-c.e.\ reals in $[0,1]$. Two real rational orthogonal letter gates, three fixed coordinate outcome projections, a basis start, a rejecting right marker and one fixed dimension suffice. One continuing block is a finite-order permutation and the other a partial isometry. The fixed dimension is not computed and is large.
+
+For $0<\alpha\le1$ a realizing description is computable from an ordinary lower-approximation program and a rational $0<l<\alpha$. Equivalently, an index alone suffices under the promise $\alpha>0$. No total compiler valid on all of $[0,1]$ exists. These conclusions and the upper inclusion also hold when algebraic data are allowed.
+\end{theorem}
+\begin{proof}
+Given $l$, choose rational $\gamma$ and integer $D$ with
+\[
+ \gamma^4+(1-\gamma^4)/(1+D^2)<l.
+\]
+The function $H$ increases continuously from zero to one on $[0,1]$. Dovetail over dyadics $t\in[0,1)$ and witnesses to
+\[
+ \gamma^4+(1-\gamma^4)H(t)<\alpha.
+\]
+Output the running maximum, initially zero. These maxima converge to the unique $y$ with $\gamma^4+(1-\gamma^4)H(y)=\alpha$, including $y=1$. A fixed emitting interpreter performs this computation from its loaded program. Its false-history ceiling is below $H(y)$, so its graph overlap supremum is exactly $H(y)$. \Cref{thm:projection} gives value $\alpha$. The graph and register format are independent of the program, $l$, $\gamma$ and $D$; only rational coefficients and the initial direction vary. Binary conversion has a fixed size. Always rejecting gives zero in the same padded size.
+
+For the upper inclusion enumerate all finite words and their exact rational probabilities, taking running maxima. With algebraic or computable data instead dovetail certified rational lower estimates to each finite-word probability. This uniformly gives a left-c.e.\ value. A positive-name promise lets us wait for a positive approximant and take half of it as $l$.
+
+To prove the last impossibility, positivity is decidable for rational KW descriptions. Starting with $\psi$, compute the span of reachable vectors $T_w\psi$, closing under all letters until its dimension stops growing. Finite-dimensional rational linear algebra makes this effective. There is positive ordinary or marker acceptance exactly when one of their accepting amplitude maps is nonzero on that span; a map vanishes on all reachable vectors exactly when it vanishes on their span. Include any immediate left-marker acceptance. This also works with exact algebraic arithmetic. A total compiler for the lower name zero until a machine halts and $1/2$ thereafter would therefore decide halting. In particular the released noncomputable $\alpha_*$ in \cref{lem:alphastar}, compiled here with $l=1/8$, is a single noncomputable rational KW value. Both parts of \cref{qu:kw} are false.
+\end{proof}
+
+The compiler from a lower name and a positive lower bound concerns KW automata. It does not answer the question for probabilistic automata after \cref{prop:uniform}, since \cref{cor:pfa-kw-transfer} transfers values only from probabilistic to KW automata.
+
+The existence bound is not a small-device claim. An independent instantiation of the three-state, three-symbol example above already has $2{,}844$ live coordinates and $2{,}858$ logical letters before binary conversion, giving total binary dimension $24{,}384{,}456$. A universal emitter is larger; we use the fixed-but-not-computed convention of Theorem~B. These reported counts are not a dimension calculation for the universal construction.
+
+\begin{corollary}[a useful PFA transfer]\label{cor:pfa-kw-transfer}
+For a rational PFA of value $v$, one can effectively construct a rational KW automaton of value $\gamma^4+(1-\gamma^4)v^2/(1+v^2)$.
+\end{corollary}
+\begin{proof}
+Use column-stochastic matrices and scale each transition positively to norm at most $\gamma$. A final edge sends a stochastic column $x$ to $(bx,\mathbf1^tx,0,\ldots)$, with $b$ its accepting row, and is likewise scaled. The resulting ray is $(z,1,0,\ldots)$ for PFA acceptance $z$. Allow all data words, this final edge and then only padding. The overlap is $z^2/(1+z^2)$, so \cref{thm:projection} and continuity prove the formula. This is a transfer of optimized values, not of individual word probabilities.
+\end{proof}

@@ -1,0 +1,36 @@
+\section{The degrees of exact preparation selectors}\label{sec:selectors}
+
+A selector for a specified fixed apparatus takes an \emph{ordinary program index} of a lower name of $\alpha$ in the promised target set, halts, and returns a finite rational preparation of exactly that value. Its oracle is fixed independently of the input. The degree $0'$ is the halting degree, and $0''$ its jump. ``Least'' means an upper construction with that oracle and a Turing reduction of that oracle to every oracle which computes a selector. Finite facts about a specified fixed apparatus may be hard-coded; such assertions need not be uniform in the apparatus.
+
+\begin{lemma}[fixed-precision obstruction]\label{lem:selector-lower}
+For every fixed finite PFA or KW apparatus, any exact selector on a nondegenerate interior interval computes $0'$. In particular no computable selector exists there.
+\end{lemma}
+\begin{proof}
+For PFA starts $p,p'$, every word payoff lies in $[0,1]^d$, so $|V(p)-V(p')|\le\|p-p'\|_1$. For unit quantum starts, write word acceptance $\psi^*E_w\psi$ with $0\le E_w\le I$; subtracting forms gives $|V(\psi)-V(\phi)|\le2\|\psi-\phi\|$. On the compact simplex or sphere, for any one fixed error tolerance there is a finite rational net and a finite table of rational approximations to the values at its centers. Such a table exists even if no uniform algorithm computes it as the tolerance varies. Rational unit centers have effective finite nets by stereographic parametrization and the omitted pole, or by enumerating rational centers and testing finite coverage. Hard-code a table fine enough to distinguish two fixed separated rationals in the promised interval. Feed a selector the lower program staying at the smaller rational until a proposed machine halts, then staying at the larger. Applying the fixed table to its returned preparation decides halting. This proves the Turing lower bound, not just the failure of a particular computable inverse.
+\end{proof}
+
+\begin{theorem}[interior and classical endpoint degrees]\label{thm:selector-degrees}
+For the fixed PFA of \cref{thm:fixed-classical} and the fixed pure quantum apparatus of \cref{thm:fixed-quantum}, the least selector degree on $(0,1)$, or on any promised nondegenerate interval within it, is $0'$. For every fixed full-spectrum PFA the least selector degree on $[0,1]$ is $0''$. An upper bound $0''$ holds for every specified fixed computable apparatus with enumerable rational preparations and full left-c.e.\ spectrum. The latter general statement is only an upper bound for quantum apparatuses.
+\end{theorem}
+\begin{proof}
+Oracle $0'$ decides each strict query $q<\alpha$, since it decides whether the search for a lower approximant above $q$ halts. Bisection therefore gives two-sided approximations to $\alpha$. For an interior target, search for rational outer coefficients placing it strictly inside the calibrated interval $I$ in the PFA proof, or $[C,C+\eta]$ in the pure quantum proof. Strict placement is recognizable from the approximations; in the latter search take the work coefficient to be a positive rational square. The existence arguments in \cref{thm:fixed-classical,thm:fixed-quantum} guarantee termination.
+
+Once these rational coefficients are fixed, affine normalization of the original ordinary lower program is another ordinary program. Compute its index $e$ in the fixed clamped enumeration by the parameter theorem (the $s$-$m$-$n$ step); the new program contains no oracle. Use $0'$ for the finitely many strict tests $k\delta_e<\alpha_e$, taking the largest allowed $k$ with $0\le k<K_e$, defaulting to zero. At an internal grid equality this picks the preceding bin; its upper endpoint is allowed. At target one it picks the last bin. All remaining address arithmetic, type probabilities and four-square choices are effective. The calibrated start and outer launch or sink mixture give the required exact preparation. \Cref{lem:selector-lower} gives optimality for interior targets.
+
+For the endpoint lower bound fix any PFA. Whether $V(p)=1$ depends only on $S=\operatorname{supp}p$. If word probabilities tend to one from $p$, each basis-state deficit on $S$ tends to zero, since its fixed positive weight times its nonnegative deficit is bounded by the total deficit. The same word sequence then tends to one from any prior with support $S$. There are finitely many supports, so, for this fixed PFA, a finite hard-coded table decides $V(p)=1$ on all rational priors. A selector on $[0,1]$ followed by this table decides whether an arbitrary lower name has supremum one. The progress-counter names in \cref{thm:kw-arithmetic} show that this is $\Pi^0_2$-complete, equivalently it computes $0''$. This argument applies to every fixed full-spectrum PFA, regardless of the geometry of its preparation map.
+
+For the general upper bound enumerate its rational preparations. Their values have uniform lower names. Equality of two lower-named reals is $\Pi^0_2$: every witnessed rational strict lower bound of either must eventually be witnessed for the other. Oracle $0''$ decides this condition. Search for a preparation whose value equals the input target. Full spectrum guarantees termination, proving the upper bound and the exact classical closed-interval degree.
+\end{proof}
+
+The additional jump for the PFA occurs at target one. The displayed constructions have degree $0'$ also on $[0,1)$: decide positivity with $0'$, return a fixed zero start if necessary, and otherwise use the interior selector. For every fixed full-spectrum PFA the lower bound $0''$ already holds on $(a,1]$, for rational $0\le a<1$, by affine rescaling of the progress-counter targets to stay above $a$.
+
+\begin{proposition}[streams are a different representation]\label{prop:stream-no-selector}
+No fixed oracle selects finite exact preparations from lower-approximation streams on a nondegenerate interval, even if all supplied streams are computable. The same holds for streams enumerating strict left cuts.
+\end{proposition}
+\begin{proof}
+Fix the proposed oracle and two rationals $a<b$ in the interval. On the constant stream $a$ a halting computation queries finitely many positions. A computable nondecreasing stream identical through all these positions and equal to $b$ thereafter receives the same finite output, which cannot have both values. For strict-cut enumerations, keep the finitely queried prefix of an enumeration of the rationals below $a$, then continue to enumerate all rationals below $b$. This proves the same contradiction under that convention.
+\end{proof}
+
+This is an instance of the standard finite-use, or continuity, principle for computation on names of reals \cite{Wei00}.
+
+Consequently the input format matters: $0'$ decides an ordinary program's future witness search from its index, but does not uniformly decide a search relative to an arbitrary stream supplied as an oracle. We make no assertion here about selectors from input-dependent jumps of arbitrary streams.

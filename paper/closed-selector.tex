@@ -1,0 +1,84 @@
+\section{A quantum selector on the closed interval}\label{sec:closed-selector}
+
+This section specifies another apparatus, using a symmetric read instead of the Bell-line read. It proves an existence statement about this apparatus, not an endpoint degree for all fixed quantum hardware. All claims specific to this construction are confined to this section. As in \cref{thm:fixed-quantum}, every live work phase carries a reference factor and every continuing work map before a read acts as $I\otimes T$. After successful launch, each preparation used in the construction is a product of its reference with the reset reservoir, so continuation retains that reference throughout the work evolution.
+
+\begin{lemma}[symmetric read]\label{lem:symmetric-read}
+At $\gamma=1/2$, replace the reference-register read by the rational projector $(I+\operatorname{SWAP})/2$ onto the symmetric tensor subspace. Continue reference tensored with reservoir. If at least one nonzero path ray exists, the work value from reference $u$ is $G(p)$, where
+\begin{align}
+ p&=\sup_w\|P_{L_w}u\|^2,\\
+ G(p)&=\frac{18+15p+\sqrt{(18+15p)^2-128}}{64}.\label{eq:symmetric-G}
+\end{align}
+Here $G$ increases continuously from $1/2$ to $1$, with rational inverse
+\begin{equation}\label{eq:symmetric-J}
+ J(\beta)=\frac{32\beta+1/\beta-18}{15},\qquad 1/2\le\beta\le1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $u\otimes x$ the accepted mass is $(\|x\|^2+|u^tx|^2)/2$, by direct expansion of the swap. Thus the logical effect is $F=(I+uu^t)/2$; total terminal absorption remains $\|x\|^2$ and continuation retains the same reference. The swap identity is the usual one behind the swap test \cite{BCWdW01}; this realization is a single rational-projector KW read, completed by \cref{lem:kw-completion}.
+
+For a nonzero path ray let $P=P_L$, $p=\|Pu\|^2$ and $D=P+16(I-P)$. By \cref{lem:effect-projection} the optimized round ratio is the largest eigenvalue of $D^{-1/2}FD^{-1/2}$. On the plane of $L$ and $u$ its trace is $(18+15p)/32$ and determinant $1/32$; orthogonal directions have eigenvalue $1/32$. These identities follow by writing $u=\sqrt p\,l+\sqrt{1-p}\,v$ in an orthonormal plane and multiplying by $\operatorname{diag}(1,1/4)$ on both sides of $F$. They extend to $p=0,1$ by continuity. The larger root of
+\[
+ 32\lambda^2-(18+15p)\lambda+1=0
+\]
+is \eqref{eq:symmetric-G}. Padding attains its supremum by \cref{lem:effect-projection}; repetition retains the reference. For a zero ray $D=16I$ and the ceiling is only $1/16$, so zero rays cannot exceed the nonzero-ray floor $1/2$. Taking the supremum of nonzero rays proves the formula. Substitution proves \eqref{eq:symmetric-J}; $\beta\ge1/2$ selects the larger root. Moreover
+\begin{align}
+ J(b)-J(a)&=(b-a)(32-1/(ab))/15>0\quad(a<b),\\
+ 1-J(\beta)&=(1-\beta)(32-1/\beta)/15
+ \le(31/15)(1-\beta).\label{eq:J-endpoint}
+\end{align}
+These show monotonicity and the endpoint values.
+\end{proof}
+
+\begin{theorem}[five-coordinate closed-interval selector]\label{thm:closed-quantum-selector}
+There is one fixed binary real rational orthogonal KW apparatus with fixed coordinate outcomes and rejecting right marker which realizes every left-c.e.\ real in $[0,1]$ by nonnegative rational pure starts supported on five fixed coordinates. Its least exact selector degree, for ordinary lower-program indices on the closed interval, is $0'$. On this same apparatus, value one on rational pure starts is $\Pi^0_2$-complete under computable many-one reductions. One continuing block is a finite-order permutation and the other a partial isometry.
+\end{theorem}
+\begin{proof}
+Use a padded enumeration $\alpha_e=\alpha_j$ for $e=\langle j,t\rangle$, with a computable pairing unbounded as $t$ grows. An ordinary lower program is converted effectively to its printed-stream index $j$. Put, for $n=e+4$,
+\[
+ w=2^{-n},\quad h=2^{-4n},\quad\delta_e=2^{-8n},\quad
+ r_e=2^{-9n},\quad K_e=1/r_e.
+\]
+Place $K_e$ addresses on a $2^{3n}$-by-$2^{3n}$-by-$2^{3n}$ grid of spacing $h$ in the cube beginning at $(4w,0,0)$. Its side is less than $w$. The proof of \cref{lem:addresses} applies verbatim: squared address separation is at least $\max(\delta_i,\delta_j)$, the coordinate bounds are unchanged, and their stereographic unit vectors obey
+\begin{equation}\label{eq:closed-separation}
+ 1-(u_i^tu_j)^2\ge\delta_i/2\quad(i\ne j),\qquad
+ r_e/\delta_e=w.
+\end{equation}
+
+For rational $t\in[0,1]$ define
+\[
+ a(t)=\frac{2t}{1+t^2},\quad b(t)=\frac{1-t^2}{1+t^2},\quad d(t)=a(t)^2.
+\]
+Then $a^2+b^2=1$, $d$ increases strictly from zero to one, and
+\[
+ a(t)-a(s)=\frac{2(t-s)(1-st)}{(1+s^2)(1+t^2)},\qquad
+ 0\le d(t)-d(s)\le4(t-s)\quad(s\le t).
+\]
+For $i=(e,k)$ put $t_i=(k+1)r_e$, $d_i=d(t_i)>0$, and
+\[
+ p_i=J\bigl(\max(1/2,\min(1,\alpha_e/d_i))\bigr).
+\]
+These numbers are uniformly left-c.e.\ by the rational formula and monotonicity of $J$. One fixed ordinary program emits the rational unit rays $(a u_i,b)$ for all nonnegative rational circle points with $a^2<p_i$ whenever that comparison is witnessed, and also the default ray $(0,0,0,0,1)$. Rational circle density gives own-address supremum $p_i$, including zero via the default. Encode each into five dyadic fields as in \cref{thm:fixed-quantum}, and use the seven-coordinate verifier with $D=8$. False histories have overlap at most $5/69$; any rival address has overlap at most $1-\delta_i/2$ against $u_i$. The default is a nonzero ray, so \cref{lem:symmetric-read} applies. The graph, initial logical direction, enumerator, read and all gates are fixed independently of the eventual preparation.
+
+Given an ordinary index for target $\alpha$, use $0'$ to decide positivity. If it is zero return the reject-on-launch basis start described below. Otherwise find rational $0<l<\alpha$ and choose a padded index $e$ for this same target so large that $2^{-n}<l/32$. With $0'$ choose the largest $k\in\{0,\ldots,K_e-1\}$ satisfying $d(kr_e)<\alpha$. Finite binary search works, since $d(0)<\alpha$ and $d(1)=1\not<\alpha$. At an internal equality this picks the preceding bin; at $\alpha=1$ it picks the last bin, without testing equality to one. Thus
+\[
+ d(kr_e)<\alpha\le d_i,\qquad 0\le d_i-\alpha<4r_e.
+\]
+For $\beta=\alpha/d_i$, \eqref{eq:closed-separation} implies
+\[
+ 1-\beta<4r_e/l<\delta_e/8,
+ \qquad p_i=J(\beta)>1-(31/120)\delta_e>1-\delta_e/2.
+\]
+In particular $\beta>1/2$ and $p_i>5/69$. Own rays therefore dominate every rival and false history. The exact projective supremum is $p_i$, so the work value is $G(p_i)=\beta$.
+
+Add a one-time initialization with seven reference coordinates and one reject-on-launch live coordinate. Its mandatory launch sends a reference vector isometrically to reference tensored with reset reservoir, and rejects the extra coordinate; the start itself lies in the live space, not in a halting outcome. Other letters reject this initial phase and work never returns to it. Prepare
+\[
+ \psi_i=a(t_i)u_i\ \oplus\ b(t_i),
+\]
+padding $u_i$ with zeros. This is a nonnegative rational unit vector on four reference coordinates and the reject-on-launch coordinate. The launch weight is $d_i$, giving exact value $d_i\beta=\alpha$. At target one $t_i=1$ and the reject-on-launch amplitude is zero. Rational projection completion and the binary selector preserve these five starting coordinates inside copy zero and give the asserted continuing forms. Every rational start has a left-c.e.\ value, proving the exact spectrum.
+
+All selector steps use $0'$ and finite ordinary arithmetic; the fixed enumerator itself has no oracle. Conversely any exact selector, even one allowed to return arbitrary rational starts of this apparatus, decides ordinary halting: use the name zero until halting and $1/2$ thereafter, and apply the reachable-span zero test in \cref{thm:kw-spectrum}. Thus its least degree is $0'$.
+
+For value-one hardness take an arbitrary ordinary index $j$, use a fixed tag and the last bin $k=K_e-1$. Its $d_i=1$, so prepare reference $u_i$ with no reject-on-launch amplitude, computably from $j$. If $\alpha_j=1$, own overlaps approach one and the value is one. If $\alpha_j<1$, own overlap supremum is below one, every rival is bounded by $1-\delta_e/2$, and false histories by $5/69$. The full supremum is strictly below one, so $G$ gives value below one. The predicate $\alpha_j=1$ is $\Pi^0_2$-complete by the progress-counter names of \cref{thm:kw-arithmetic}, and rational finite-word evaluation supplies membership. This proves completeness with fixed gates.
+\end{proof}
+
+On these hard starts value one has no perfectly accepting finite-word witness. Every own emitted circle point uses the strict bound $a^2<p_i\le1$, and each rival and false history also has overlap below one. Each completed round therefore has ratio strictly below one by $G(p)<1$; a finite word has finitely many rounds, and incomplete phases add no acceptance. The hard starts use the same four positive reference coordinates. Thus their endpoint predicate is not determined by coordinate support, which is the step that supplied the universal fixed-PFA $0''$ lower bound in \cref{thm:selector-degrees}. No public priority claim is made for this construction.

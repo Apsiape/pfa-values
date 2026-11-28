@@ -1,3 +1,5 @@
+% Keep the graphics driver from loading epstopdf, which warns when shell escape is disabled.
+\def\DoNotLoadEpstopdf{}
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=27mm,top=28mm,bottom=30mm]{geometry}
 \usepackage[T1]{fontenc}
@@ -67,12 +69,12 @@
 \hypersetup{pdftitle={The values of rational probabilistic finite automata are the left-c.e. reals},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
 \title{\vspace{-1.2cm}\LARGE The values of rational probabilistic finite automata\\ are the left-c.e.\ reals}
 \author{Seth Douglas \and Nidhal Mghirbi}
-\date{\small Version 1.1.0, November 2026}
+\date{\small Version 2.0.0, November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 \noindent
-Which real numbers are values of probabilistic finite automata with rational transition probabilities and rational initial distributions? We prove that they are exactly the left-c.e.\ reals in $[0,1]$, the limits of computable nondecreasing rational sequences, and that two input letters and one fixed number of states suffice. The value is the supremum of acceptance probabilities over finite words. It was known that the value cannot be computed or approximated from the automaton; here a single automaton has a noncomputable value, given explicitly relative to a fixed enumeration of Turing machines. The construction checks counter-machine histories by a likelihood test in the manner of Condon and Lipton and pays a reward read from the output. It is effective given a rational interval around the target, but cannot be made effective from its approximations alone. Every prefix-free halting probability, including Chaitin's $\Omega$, is a value. A construction of Elkouss and P\'erez-Garc\'ia also realizes every left-c.e.\ real in $[0,1]$ as a rational finite-state channel capacity. For quantum automata with algebraic data, measure-once values are algebraic, while rational quantum channels and QFAs with control language realize all left-c.e.\ reals in $[0,1]$; computability for one-way Kondacs--Watrous measure-many automata remains open.
+The values of probabilistic finite automata with rational transitions and rational initial distributions are exactly the left-c.e.\ reals in $[0,1]$. Here value means the supremum of acceptance probabilities over finite words. Two letters and one fixed number of states suffice; in particular a single automaton can have a noncomputable value, and every prefix-free halting probability occurs. We prove the same spectrum for one-way Kondacs--Watrous measure-many quantum automata, already with two real rational orthogonal gates, a basis start and one fixed dimension. We also construct one fixed probabilistic automaton and one fixed quantum apparatus whose spectra are full when only the rational start varies. For these Kondacs--Watrous automata, value one, nonisolation at $1/2$, and density of the word probabilities are $\Pi^0_2$-complete; the two isolation problems of Derksen, Jeandel and Koiran are $\Sigma^0_2$-complete. For our two fixed apparatuses, exact preparation selectors with ordinary program indices as input have optimal degree $0'$ on interior targets; every fixed probabilistic automaton with full spectrum requires $0''$ on $[0,1]$, whereas a modified fixed quantum apparatus needs only $0'$ there. The quantum construction uses graph projections to charge errors in reported computations while a live reservoir permits repeated trials. Measure-once values with algebraic data remain algebraic. Latvian value computability and isolation remain open.
 \end{abstract}
 \begin{center}\small AI systems assisted with this work; see ``How this work was done.''\end{center}
 {\small\tableofcontents}
@@ -111,7 +113,7 @@ The construction is effective once a rational interval $a<\alpha<b$ around the t
 
 Theorem~A has the shape of the theorem of Hochman and Meyerovitch that the topological entropies of shifts of finite type on $\mathbb Z^d$, $d\ge2$, are exactly the nonnegative right-c.e.\ reals \cite{HM10}. In both cases a quantity attached to a finite description has an evident one-sided approximation, from above for entropy and from below for the value of an automaton, and every real with such an approximation occurs. We use this only as an analogy; the methods are different.
 
-For quantum automata the corresponding ladder has algebraic values at the measure-once end (for algebraic data) and all left-c.e.\ values for rational quantum channels and quantum automata with control language, while value computability for one-way Kondacs--Watrous measure-many automata remains open (\cref{sec:quantum}).
+For quantum automata the measure-once end has algebraic values for algebraic data, whereas one-way Kondacs--Watrous measure-many automata already have the full left-c.e.\ spectrum. The latter assertion, including fixed dimension, rational orthogonal gates and a binary alphabet, is proved in \cref{thm:kw-spectrum}. Thus both questions left open in version~1.1.0 have negative answers. The fixed-matrix question of that version also has a positive answer: one fixed PFA, and one fixed quantum apparatus with rational pure starts, each have the full spectrum (\cref{thm:fixed-classical,thm:fixed-quantum}). The value-one and isolation decisions have exact arithmetic classifications (\cref{thm:kw-arithmetic}). Selection of exact rational starts has an additional representation issue: our oracle-degree theorems take ordinary program indices, not streams of approximants (\cref{sec:selectors}).
 \subsection{How the automaton works}
 
 Fix a left-c.e.\ real $\alpha\in(0,1)$ and rationals $0<a<\alpha<b<1$. For a binary word $s=s_1\cdots s_k$ let $x(s)=\sum_{i=1}^k s_i2^{i-k-1}$, the binary fraction $0.s_ks_{k-1}\cdots s_1$, and let $q(s)=a+(b-a)x(s)$. The set $W_\alpha$ of words $s$ with $q(s)<\alpha$ is computably enumerable, so some counter program outputs exactly the words of $W_\alpha$ along its halting runs (\cref{sec:counter}). The input of the automaton is meant to be a sequence of \emph{certificates}, each listing a run of this program: its instructions in order, and the counter values in unary (\cref{fig:mechanism}). A deterministic part of the automaton checks everything except the counter arithmetic. The arithmetic, which a finite automaton cannot check, is tested at random. At the start of each certificate the automaton picks one of two tests with equal probability. The \emph{joint} test survives each unary symbol of both sides of every claimed equation with probability $1/B$; the \emph{split} test picks one side of each equation at random and survives each of its symbols with probability $1/B^2$. On a correct run the two tests survive with the same probability. If any equation is false, the split test is at least $\kappa_B=(B+B^{-1})/2$ times as likely to survive (\cref{lem:test,lem:dichotomy}). Independently, a two-state register holds $x(s)$, for the output $s$ of the claimed run, as the probability of one of its states. At the end of a certificate, a surviving joint test accepts with probability $q(s)$, a surviving split test rejects with probability $1-q(s)$, and all other probability starts afresh. Acceptance and rejection are permanent.
@@ -183,6 +185,8 @@ Every prefix-free halting probability is a value & every halting probability & C
 \end{table}
 
 \paragraph{Reading guide.} \Cref{sec:prelim} fixes definitions and proves the easy inclusion. \Cref{sec:counter} constructs counter programs that output a given computably enumerable set of words; it is Minsky's simulation of Turing machines with outputs added, and a reader who knows it can take \cref{lem:program,lem:universal} as given. \Cref{sec:check} builds the random check of one certificate, and \cref{sec:race} adds the payout and proves Theorem~A. \Cref{sec:example} proves Theorem~C and Corollary~D, the latter using Theorem~B, which \cref{sec:binary} proves; and \cref{sec:uniform} discusses uniformity. \Cref{sec:quantum} compares quantum automata, and \cref{sec:open} collects further open problems, with two classes of automata whose values are computable and the corresponding statement for partially observable Markov decision processes.
+
+The additions in version~2.0.0 follow the retained sections: \cref{sec:kw-spectrum} proves the quantum range theorem, \cref{sec:fixed} fixes the hardware, \cref{sec:arithmetic} treats isolation and density, \cref{sec:selectors} proves the selector degrees, and \cref{sec:closed-selector} gives a fixed quantum apparatus with a selector of degree $0'$ on the closed interval. All values throughout are finite-word suprema; eventual acceptance on a prescribed infinite stream is a different notion and is not used here.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -539,7 +543,7 @@ The map from automata to left-c.e.\ indices of their values is computable (\cref
 
 \section{Quantum automata: where the ladder breaks}\label{sec:quantum}
 
-Through the folklore simulation of probabilistic automata by quantum automata, Theorem~A determines the set of values of quantum models that keep classical records of their measurements; measure-once automata with algebraic data, which evolve coherently until one final measurement, have algebraic values. Between them lies the one-way Kondacs--Watrous measure-many model, which measures after every letter but continues on a single outcome; for it the question is open. Throughout this section all finite data, including the initial state and measurement operators, are algebraic unless explicitly required to be rational. The value is the supremum of the acceptance probabilities of finite input words. A rational complex matrix means one whose real and imaginary parts are rational.
+Through the folklore simulation of probabilistic automata by quantum automata, Theorem~A determines the set of values of quantum models that keep classical records of their measurements; measure-once automata with algebraic data, which evolve coherently until one final measurement, have algebraic values. The one-way Kondacs--Watrous measure-many model measures after every letter and continues on a single outcome; \cref{thm:kw-spectrum} proves that it too has the full left-c.e.\ spectrum. Throughout this section all finite data, including the initial state and measurement operators, are algebraic unless explicitly required to be rational. The value is the supremum of the acceptance probabilities of finite input words. A rational complex matrix means one whose real and imaginary parts are rational.
 
 \subsection{The two ends}
 
@@ -607,7 +611,7 @@ Conditional on success its update is exactly $M_a$, independently of the trial o
 It is at most $V(A)$, and for each fixed word tends to its PFA acceptance probability as all $L_i\to\infty$. The empty code implements the empty word. If $D=1$, update deterministically on $a$ and set the success flag immediately. Thus values are preserved for every rational PFA, using only rational Walsh matrices and permutation clocks. Theorem~A completes the proof.
 \end{proof}
 
-\subsection{The open one-way middle rung}
+\subsection{The one-way measure-many model}
 
 For one-way Kondacs--Watrous (KW) measure-many automata \cite{KW97}, a convenient normal form, obtained by restricting each letter unitary to the nonhalting space, consists of continuing contractions $T_a$ (the nonhalting block), accepting and rejecting effects $Q_a,R_a\ge0$ (the Gram matrices of the accepting and rejecting blocks) with
 \[
@@ -624,7 +628,7 @@ Here $T_\eps=I$ and $A_\eps=0$. In particular $0\le A_w\le I-T_w^*T_w$. A fixed 
 Is the value of every one-way KW measure-many automaton with algebraic data a computable real? Is there a uniform algorithm to approximate these values from the automata?
 \end{question}
 
-Neither assertion is settled here. Two verified subclasses illustrate where effective upper bounds can be obtained.
+Both questions, retained here with their version~1.1.0 label, are answered negatively by \cref{thm:kw-spectrum}. The following two subclasses from that version still illustrate where effective upper bounds can be obtained.
 
 \begin{proposition}[unitary or rank at most one]\label{prop:kw-rankone}
 If every ordinary continuing operator $T_a$ is globally unitary or has rank at most one, then the value is algebraic and uniformly computable.
@@ -697,8 +701,9 @@ Finally enumerate the finitely many ordered partitions of $d$ and quantify over 
 \end{proof}
 
 \paragraph{Scope of the ladder.}
-\Cref{prop:mo,prop:cptp,cor:qfacl} give algebraic measure-once values at one end and all left-c.e.\ values for QFA-CL and rational channels at the other. A KW measure-many automaton is itself a QFA-CL, with the same unitaries, the observable with outcomes accept~$a$, reject~$r$ and continue~$c$, and the control language $c^*a\{a,r,c\}^*$; a measure-once automaton is a KW automaton that halts only at the endmarker. The unresolved model in between is one-way KW measure-many. A two-way KW machine has a coherent head position ranging over the input cells: this is an unbounded quantum resource, so results for that model do not settle \cref{qu:kw}. A proposed two-way extension, using the circular-tape convention and rational realizing machines with linear halting time and at most one head reversal on each path, is reserved for version~1.2 (\emph{proof in preparation}); no two-way range theorem is asserted in this version. The one-way isolated-cutpoint decision problems in \cite[Section~2.2]{DJK05} are not addressed.
+\Cref{prop:mo,prop:cptp,cor:qfacl,thm:kw-spectrum} give algebraic measure-once values and the full left-c.e.\ spectrum for rational channels, QFA-CL and one-way KW automata. A KW automaton is a QFA-CL using the control language $c^*a\{a,r,c\}^*$, where $a,r,c$ are the accept, reject and continue outcomes; a measure-once automaton is KW with halting only at the endmarker. No coherent head position or two-way motion is used in our new construction. Our isolation results apply to KW and models containing its acceptance functions, including NaQFA and BiQFA in the terminology of \cite{AY15}. They do not settle the Latvian model.
 
+\input{latvian.tex}
 
 \section{Open problems}\label{sec:open}
 
@@ -721,6 +726,8 @@ Is every left-c.e.\ real in $[0,1]$ the value of a rational probabilistic finite
 \begin{question}
 Are there finitely many fixed rational stochastic matrices and a fixed accepting set such that, as the rational initial distribution varies, the values include every left-c.e.\ real in some nondegenerate interval?
 \end{question}
+
+The answer to this retained question is yes, even for the whole interval $[0,1]$; see \cref{thm:fixed-classical}. Its proof changes the reset rule so that the transition rows are genuinely independent of the initial distribution.
 
 \paragraph{Noise.} The construction uses transitions of probability $0$: acceptance and rejection are permanent, and a failed test stays dead until the next delimiter. Some transitions of probability $0$ are needed for a noncomputable value.
 
@@ -762,8 +769,16 @@ The corollary is an inclusion; we do not determine which reals are capacities of
 
 Measure-once automata, quantum channels, quantum automata with control language and one-way Kondacs--Watrous measure-many automata are compared in \cref{sec:quantum}.
 
+\input{kw-spectrum.tex}
+\input{fixed-apparatus.tex}
+\input{arithmetic.tex}
+\input{selectors.tex}
+\input{closed-selector.tex}
+
 \section*{How this work was done}
 \addcontentsline{toc}{section}{How this work was done}
+
+The historical account in the following paragraphs is retained from the released version~1.1.0 and describes that version's development. The paragraph headed Version~2.0.0 describes the present additions.
 
 \paragraph{AI note.}
 The authors chose the question, directed the work and judged every result. AI models from two developers assisted. The question, whether a single rational probabilistic finite automaton can have a noncomputable value and whether the values are exactly the left-c.e.\ reals, was posed to OpenAI's GPT-6.1~Sol, with the theorem of Hochman and Meyerovitch as the model to aim at. In a long working session, several agents of that model family proposed routes, attacked them and audited one another. GPT-6.1~Sol derived the construction and the proofs of Theorems~A, B and~C, Corollary~D, \cref{prop:uniform}(i),(ii) and \cref{prop:two,prop:positive}, posed the question of three states, and recorded the routes that failed, among them that uniform undecidability does not by itself produce one noncomputable value, and that summing rewards over witnessed computations cannot prevent a profitable certificate from being repeated. Before a result was kept, an agent that had not written it re-derived it refutation-first; the range theorem was re-derived independently by three agents, and the bound on the number of states by two. The literature lookups of the session were read-only.
@@ -774,7 +789,10 @@ A fresh session of GPT-6.1~Sol then reviewed the written manuscript refutation-f
 
 Models are not listed as authors; the authors take responsibility for every claim. The proofs are given in full, and none of them uses a computation.
 
-The quantum section of version~1.1.0 was derived by GPT-6.1~Sol in a separate research run. Claude Opus~5.5 checked its claims refutation-first, including an independently written exact rational toy two-way automaton. GPT-6.1~Sol then wrote \cref{sec:quantum}, expanding the proofs of the included one-way subclasses and of the rational control-language realization, and wrote a new exact checker for the latter; Claude Opus~5.5 read the written section back refutation-first, re-deriving each statement and rerunning the checker. The two-way compiler was specified in prose in the research run; the toy engine did not instantiate that compiler. The two-way extension, and an isolated-cutpoint example built from it, are consequently deferred, with proof in preparation, rather than stated as theorems here.
+The quantum section of version~1.1.0 was derived by GPT-6.1~Sol in a separate research run. Claude Opus~5.5 checked its claims refutation-first, including an independently written exact rational toy two-way automaton. GPT-6.1~Sol then wrote \cref{sec:quantum}, expanding the proofs of the included one-way subclasses and of the rational control-language realization, and wrote a new exact checker for the latter; Claude Opus~5.5 read the written section back refutation-first, re-deriving each statement and rerunning the checker. The two-way compiler was specified in prose in the research run; the toy engine did not instantiate that compiler. Those two-way statements were consequently deferred in version~1.1.0. The present version proves a one-way result by a different construction.
+\paragraph{Version 2.0.0.}
+The assistance named on the first page was used in developing and checking the mathematical arguments of this version. \Cref{prop:latvian-bound} and the results of \cref{sec:kw-spectrum,sec:fixed,sec:arithmetic,sec:selectors,sec:closed-selector} were checked refutation-first by models of a second developer, which re-derived the arguments and ran independent exact finite checks. A separate blind attempt on the questions of \cref{sec:kw-spectrum,sec:fixed,sec:arithmetic,sec:selectors} proved the upper bounds but did not rediscover the constructions; after reading them it re-derived \cref{thm:kw-spectrum,thm:fixed-classical,thm:fixed-quantum,thm:kw-arithmetic,thm:selector-degrees}. The closed-interval selector of \cref{sec:closed-selector} was also given to a separate review, which first attempted it blind without rediscovering the construction and then, after reading it, proved all three of its parts. The written text of this version, including the steps added in writing, such as the local successor rule of \cref{sec:history-graph} and \cref{lem:effect-projection}, was read back refutation-first by a model of the second developer. The programs described under Verification status check finite instances, constants and gadget identities in exact arithmetic; the infinite constructions rest on the proofs in the text. The authors take responsibility for the proofs, their scope and the use of the cited results.
+
 \section*{Verification status}
 \addcontentsline{toc}{section}{Verification status}
 
@@ -782,13 +800,15 @@ Theorems~A, B and~C, Corollary~D and \cref{prop:uniform}(i),(ii) were checked an
 
 The finite-state implementation was tested in exact rational arithmetic during the review, before this text was written. The tested automaton has the payout (P3) and the index check (I1)--(I4) in the form written here; its certificates also list the control state of each row, which the format of \cref{def:certificate} omits. One test program had two counters, and its halting runs output exactly the binary words with an even number of ones; with the index check of \cref{sec:binary} at $e=1$, those with an odd number. The checking automaton, both tests with their slots, the register, the payout and the restart were built as an explicit transition function for five choices of $(B,a,b)$ and of the index check, namely $(4,1/8,1/2)$ and $(16,1/8,1/2)$ without it, $(4,1/8,1/2)$ with $e=0$ and with $e=1$, and $(3,1/5,3/5)$ with $e=2$; these parameters need not satisfy \eqref{eq:B}, which the test does not use. Every transition row that was used was nonnegative with sum exactly $1$. For each choice, on all valid certificates with at most four output bits ($15$ or $16$ per choice), the surviving probabilities of the two tests were equal and agreed with the products of \cref{lem:masses}, and the probabilities entering $\yes$ and $\no$ agreed with \cref{lem:one}. On $83$ to $95$ certificates per choice that were well formed but not valid, including certificates with a wrong initial index, $\Psi\ge\kappa_B\Phi$ held. On $150$ further words per choice, mixing up to four certificates with truncations and inserted or appended letters, the acceptance probability equalled the sum in the proof of \cref{lem:allwords} and was at most the largest ratio $\acc(t)/(\acc(t)+\rej(t))$ of its certificates, and the formula of \cref{lem:repeat} held for $m=1,2,5$. There were no failures. About $1{,}400$ states outside $\{\yes,\no\}$ were reachable for each choice. The test checks the finite-state bookkeeping on one program; it does not test the compilation of \cref{sec:counter} or the universal program, and no proof uses it. Reports of the checks are available from the authors.
 
-For \cref{sec:quantum}, the cross-family review used \emph{PROVED} for claims it re-derived analytically and \emph{COMPUTED} for its independent exact finite checks. Its priority assessment for the control-language range statement was \emph{PARTLY KNOWN}: exact PFA simulation is folklore, and the value statement follows from Theorem~A; the rational-unitary refinement was not found in print. The history-checking technique behind the deferred two-way extension, and the undecidability of isolated-cutpoint emptiness for 1.5-way automata, are known, due to Amano and Iwama; see Blondel, Jeandel, Koiran and Portier \cite[p.~1464]{BJKP05}. The missing instantiated counter compiler is the reason that extension is deferred. Propositions~\ref{prop:mo} and~\ref{prop:cptp} were added in writing at the review's recommendation and are immediate, respectively, from \cite{DJK05} and from the folklore simulation \cite[Theorem~4.2]{AY15} with Theorem~A; we claim no priority for them. The review re-derived Propositions~\ref{prop:kw-rankone} and~\ref{prop:kw-block} and Lemma~\ref{lem:regular-unitary} (\emph{PROVED}); no priority search was made for them. These labels describe that review's findings, not an exhaustive priority claim.
+For \cref{sec:quantum}, the cross-family review used \emph{PROVED} for claims it re-derived analytically and \emph{COMPUTED} for its independent exact finite checks. Its priority assessment for the control-language range statement was \emph{PARTLY KNOWN}: exact PFA simulation is folklore, and the value statement follows from Theorem~A; the rational-unitary refinement was not found in print. The history-checking technique behind the two-way extension proposed in version~1.1.0, and the undecidability of isolated-cutpoint emptiness for 1.5-way automata, are known, due to Amano and Iwama; see Blondel, Jeandel, Koiran and Portier \cite[p.~1464]{BJKP05}. That extension, deferred there, is superseded by \cref{thm:kw-spectrum}, whose one-way machines never reverse the head. Propositions~\ref{prop:mo} and~\ref{prop:cptp} were added in writing at the review's recommendation and are immediate, respectively, from \cite{DJK05} and from the folklore simulation \cite[Theorem~4.2]{AY15} with Theorem~A; we claim no priority for them. The review re-derived Propositions~\ref{prop:kw-rankone} and~\ref{prop:kw-block} and Lemma~\ref{lem:regular-unitary} (\emph{PROVED}); no priority search was made for them. These labels describe that review's findings, not an exhaustive priority claim.
 
-The new accompanying \texttt{quantum\_checks.py} checks the rational control-language construction directly from its unitary matrices, using exact fractions and an outcome/controller dynamic program independent of the expected PFA formulas, and the classical channel embedding of \cref{prop:cptp} on 63 words. It verified $4{,}812$ column inner products and $1{,}929$ acceptance comparisons with no failures, and detected a planted nonunitary coin and a planted incorrect sampler. Its detailed counts and positive controls are in \texttt{quantum\_checks.txt}. It checks finite instances of the included constructions; it does not instantiate or certify a two-way counter-machine compiler, and none of the proofs depends on it. Its test automata already have deterministic starts, so the opening-letter step is not exercised.
+The accompanying \texttt{quantum\_checks.py}, added in version~1.1.0, checks the rational control-language construction directly from its unitary matrices, using exact fractions and an outcome/controller dynamic program independent of the expected PFA formulas, and the classical channel embedding of \cref{prop:cptp} on 63 words. It verified $4{,}812$ column inner products and $1{,}929$ acceptance comparisons with no failures, and detected a planted nonunitary coin and a planted incorrect sampler. Its detailed counts and positive controls are in \texttt{quantum\_checks.txt}. It checks finite instances of the included constructions; it does not instantiate or certify a two-way counter-machine compiler, and none of the proofs depends on it. Its test automata already have deterministic starts, so the opening-letter step is not exercised.
+For the new one-way construction, one of the refutation-first checks instantiated the history verifier end to end for the emitting machine of \cref{sec:history-graph}, including its register graph, phase-local rational KW letters and certified run-length descriptions of actual finite words. The universal interpreter, the binary selector at that scale and the full dense orthogonal matrices were not instantiated. The checks also verified projection and rational-completion gadgets in exact arithmetic. Those are corroborating finite computations, not substitutes for the proofs in \cref{sec:kw-spectrum}. The accompanying \texttt{kw\_checks.py} checks the local successor rule of \cref{sec:history-graph} against an independently written global successor, the actual linear register updates on honest and false histories of its emitting machine, and the inverse-payoff and preparation-weight identities of \cref{sec:closed-selector}, with a planted wrong length guess as a positive control. Its results and limits are recorded in \texttt{kw\_checks.txt}. The retained \texttt{quantum\_checks.py} is unchanged from version~1.1.0; rerun for this version, it reproduces its recorded output \texttt{quantum\_checks.txt}. The final PDF is built with three pdfLaTeX passes, without BibTeX or shell escape, and its final log is checked for warnings and box defects. None of these computations is used as a premise of a mathematical proof.
+
 \section*{Credit}
 \addcontentsline{toc}{section}{Credit}
 
-Probabilistic finite automata are due to Rabin \cite{Rab63}. The verification of counter-machine runs by unary coin-flipping tests is due to Condon and Lipton \cite{CL89}, building on an equality test of Freivalds \cite{Fre81}; we follow the accounts of Madani, Hanks and Condon \cite{MHC99,MHC03} and Rote \cite{Rot24}. The undecidability of emptiness is due to Nasu and Honda \cite{NH69}; it is often credited to Paz's book \cite{Paz71}, and \cite{Rot24} gives its history. The simulation of Turing machines by counter machines is Minsky's \cite{Min61,Min67}. Reals defined from a computably enumerable undecidable set, as $\alpha_*$ is, go back to Specker \cite{Spe49}. The model of a range theorem is that of Hochman and Meyerovitch \cite{HM10}. Quantum automata with control language are due to Bertoni, Mereghetti and Palano \cite{BMP03,MP06}, and measure-many automata to Kondacs and Watrous \cite{KW97}; the compact-closure method for measure-once automata is that of Derksen, Jeandel and Koiran \cite{DJK05}; exact simulation of probabilistic by quantum automata is folklore \cite[Theorem~4.2]{AY15}.
+Probabilistic finite automata are due to Rabin \cite{Rab63}. The verification of counter-machine runs by unary coin-flipping tests is due to Condon and Lipton \cite{CL89}, building on an equality test of Freivalds \cite{Fre81}; we follow the accounts of Madani, Hanks and Condon \cite{MHC99,MHC03} and Rote \cite{Rot24}. The undecidability of emptiness is due to Nasu and Honda \cite{NH69}; it is often credited to Paz's book \cite{Paz71}, and \cite{Rot24} gives its history. The simulation of Turing machines by counter machines is Minsky's \cite{Min61,Min67}. Reals defined from a computably enumerable undecidable set, as $\alpha_*$ is, go back to Specker \cite{Spe49}. The model of a range theorem is that of Hochman and Meyerovitch \cite{HM10}. Quantum automata with control language are due to Bertoni, Mereghetti and Palano \cite{BMP03,MP06}, and measure-many automata to Kondacs and Watrous \cite{KW97}; the compact-closure method for measure-once automata is that of Derksen, Jeandel and Koiran \cite{DJK05}; exact simulation of probabilistic by quantum automata is folklore \cite[Theorem~4.2]{AY15}. For the additions of version~2.0.0: undecidability of cutpoint isolation for probabilistic automata is due to Bertoni \cite{Ber75} and Bertoni, Mauri and Torelli \cite{BMT77}, its $\Sigma^0_2$-completeness to Chadha, Sistla and Viswanathan \cite{CSV13}, and undecidability of value one to Gimbert and Oualhadj \cite{GO10}; fixed matrices with the initial distribution as input were studied by Rote \cite{Rot25}; the symmetric read uses the swap identity of Buhrman, Cleve, Watrous and de Wolf \cite{BCWdW01}; and the Latvian remark uses Kribs \cite{Kri03}, Gao and Rouz\'e \cite{GR22}, Mereghetti, Palano and Raucci \cite{MPR23} and Ambainis et al.\ \cite{ABG06}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem{AY15}
@@ -887,5 +907,44 @@ E. Specker, \emph{Nicht konstruktiv beweisbare S\"atze der Analysis}, Journal of
 
 \bibitem{Tur36}
 A. M. Turing, \emph{On computable numbers, with an application to the Entscheidungsproblem}, Proceedings of the London Mathematical Society (2) \textbf{42} (1936--37), 230--265.
+\bibitem{ABG06}
+A. Ambainis, M. Beaudry, M. Golovkins, A. Kikusts, M. Mercer and D. Th\'erien, \emph{Algebraic results on quantum automata}, Theory of Computing Systems \textbf{39} (2006), 165--188, \href{https://doi.org/10.1007/s00224-005-1263-x}{doi:10.1007/s00224-005-1263-x}.
+
+\bibitem{Ber75}
+A. Bertoni, \emph{The solution of problems relative to probabilistic automata in the frame of the formal languages theory}, in \emph{GI -- 4.~Jahrestagung}, Lecture Notes in Computer Science \textbf{26}, Springer, 1975, 107--112.
+
+\bibitem{BMT77}
+A. Bertoni, G. Mauri and M. Torelli, \emph{Some recursively unsolvable problems relating to isolated cutpoints in probabilistic automata}, in \emph{Automata, Languages and Programming (ICALP 1977)}, Lecture Notes in Computer Science \textbf{52}, Springer, 1977, 87--94, \href{https://doi.org/10.1007/3-540-08342-1_7}{doi:10.1007/3-540-08342-1\_7}.
+
+\bibitem{BCWdW01}
+H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, \emph{Quantum fingerprinting}, Physical Review Letters \textbf{87} (2001), 167902, \url{https://arxiv.org/abs/quant-ph/0102001}.
+
+\bibitem{CSV13}
+R. Chadha, A. P. Sistla and M. Viswanathan, \emph{Probabilistic automata with isolated cut-points}, in \emph{MFCS 2013}, Lecture Notes in Computer Science \textbf{8087}, Springer, 2013, 254--265, \href{https://doi.org/10.1007/978-3-642-40313-2_24}{doi:10.1007/978-3-642-40313-2\_24}.
+
+\bibitem{Fij14}
+N. Fijalkow, \emph{What is known about the Value 1 Problem for Probabilistic Automata?}, arXiv:1410.3770 (2014), \url{https://arxiv.org/abs/1410.3770}.
+
+\bibitem{GR22}
+L. Gao and C. Rouz\'e, \emph{Complete entropic inequalities for quantum Markov chains}, Archive for Rational Mechanics and Analysis \textbf{245} (2022), 183--238, \href{https://doi.org/10.1007/s00205-022-01785-1}{doi:10.1007/s00205-022-01785-1}; \url{https://arxiv.org/abs/2102.04146}.
+
+\bibitem{Kri03}
+D. W. Kribs, \emph{Quantum channels, wavelets, dilations and representations of $\mathcal O_n$}, Proceedings of the Edinburgh Mathematical Society \textbf{46} (2003), 421--433, \href{https://doi.org/10.1017/S0013091501000980}{doi:10.1017/S0013091501000980}.
+
+\bibitem{MPR23}
+C. Mereghetti, B. Palano and P. Raucci, \emph{Latvian quantum finite state automata for unary languages}, Electronic Proceedings in Theoretical Computer Science \textbf{388} (2023), 63--78, \href{https://doi.org/10.4204/EPTCS.388.8}{doi:10.4204/EPTCS.388.8}; \url{https://arxiv.org/abs/2309.08720}.
+
+\bibitem{Rog67}
+H. Rogers, Jr., \emph{Theory of Recursive Functions and Effective Computability}, McGraw--Hill, New York, 1967.
+
+\bibitem{Soa87}
+R. I. Soare, \emph{Recursively Enumerable Sets and Degrees}, Springer, Berlin, 1987.
+
+\bibitem{Wei00}
+K. Weihrauch, \emph{Computable Analysis: An Introduction}, Springer, Berlin, 2000.
+
+\bibitem{YS09}
+A. Yakary\i lmaz and A. C. C. Say, \emph{Languages recognized by nondeterministic quantum finite automata}, Quantum Information and Computation \textbf{10} (2010), 747--770, \url{https://arxiv.org/abs/0902.2081}.
+
 \end{thebibliography}
 \end{document}

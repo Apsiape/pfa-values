@@ -1,0 +1,124 @@
+\section{Full spectra with fixed hardware}\label{sec:fixed}
+
+Here ``fixed'' includes the letter matrices, accepting set or measurement, dimension and right-marker rule. Only a rational initial distribution or rational real unit vector varies. In KW's original basis-start convention the latter means varying the left-endmarker gate on that basis start: a rational Householder reflection prepares any rational unit vector. The ordinary gates, measurement and right marker remain fixed.
+
+\subsection{Addresses and bins}
+
+Enumerate all programs printing rationals, ignoring malformed output, clamping to $[0,1]$ and taking running maxima from zero. Write $\alpha_e$ for their limits; every left-c.e.\ real in $[0,1]$ occurs, and bounded-stage approximants are computable uniformly in $e$. Put
+\[
+ n=e+4,\quad w_e=2^{-n},\quad h_e=2^{-3n},\quad
+ \delta_e=h_e^2,\quad K_e=1/\delta_e.
+\]
+Place $K_e$ addresses $y_{ek}$ on a $2^{2n}\times2^{2n}\times2^{2n}$ grid of spacing $h_e$ in the cube beginning at $(4w_e,0,0)$, in lexicographic order. Its side is less than $w_e$. For $i=(e,k)$ set
+\[
+ b_i=\max(0,\min(\delta_e,\alpha_e-k\delta_e)).
+\]
+There are uniform dyadic increasing approximants $b_{is}\uparrow b_i$, obtained by rounding lower approximants down on successively finer dyadic grids and taking maxima.
+
+\begin{lemma}[address separation]\label{lem:addresses}
+For different addresses $i,j$,
+\[
+ \|y_i-y_j\|^2\ge\max(\delta_i,\delta_j),\qquad
+ \|y_i\|^2<27/256.
+\]
+The rational nonnegative unit vectors
+\begin{equation}\label{eq:stereographic-address}
+ u_i=\frac{(2y_i,1-\|y_i\|^2)}{1+\|y_i\|^2}
+\end{equation}
+satisfy $1-(u_i^tu_j)^2\ge\max(\delta_i,\delta_j)/2$.
+\end{lemma}
+\begin{proof}
+Inside a cube the separation is at least its grid spacing. A smaller cube has first coordinate below $(5/2)w_e$, whereas cube $e$ begins at $4w_e$, giving more than the required separation across cubes. The coordinate bounds are $y_1<5/16$ and $y_2,y_3<1/16$. Expansion gives
+\[
+ \|u_i-u_j\|^2=\frac{4\|y_i-y_j\|^2}{(1+\|y_i\|^2)(1+\|y_j\|^2)}
+ \ge\|y_i-y_j\|^2.
+\]
+All coordinates are nonnegative. Thus $c=u_i^tu_j\ge0$ and $1-c^2\ge1-c=\|u_i-u_j\|^2/2$.
+\end{proof}
+
+\subsection{One fixed probabilistic automaton}
+
+\begin{theorem}[fixed PFA]\label{thm:fixed-classical}
+There are two fixed rational stochastic matrices and a fixed accepting set whose values, as the rational initial distribution varies, are exactly all left-c.e.\ reals in $[0,1]$.
+\end{theorem}
+\begin{proof}
+The lower semicomputable convex function
+\[
+ F(y)=\sup_{i,s}\bigl(2y_i\cdot y-\|y_i\|^2+b_{is}\bigr)
+\]
+obeys $F(y_j)=\|y_j\|^2+b_j$. Indeed a rival term equals $\|y_j\|^2-\|y_i-y_j\|^2+b_{is}\le\|y_j\|^2$, by \cref{lem:addresses}, and the own terms approach the asserted value.
+
+Fix $a=1/2$, $B=1/64$. Uniformly enumerate the dyadic five-vectors
+\[
+ q_0=a+B(-\|y_i\|^2+b_{is}),\quad
+ q_j=q_0+16B(y_i)_j\ (1\le j\le3),\quad q_4=q_0+8B.
+\]
+All entries belong to $[1/4,3/4]$. Encode their equal-length binary fractional expansions by interleaving one bit of each coordinate cyclically, in least-significant-first order. Padding the least-significant end with zeros equalizes lengths. This is one fixed c.e.\ language, so \cref{lem:program} gives one fixed counter program and \cref{lem:masses,lem:dichotomy} give its fixed certificate checker. Use verifier base $B_0=32$, so $\kappa=(32+1/32)/2$.
+
+Make five permanent disjoint types. Each runs the same parser and tests; its independent binary register updates only on its own output bits, with the matrices $R_0,R_1$ of \cref{sec:check}. On a well-formed closing delimiter absorb all live joint and split mass: joint register one accepts, joint register zero rejects, and all split mass rejects. Reset only dead mass to that type's fixed fresh parser distribution. Syntax errors reject. On any certificate the joint and split masses $\Phi,\Psi$ are identical across types, so total absorption $\Phi+\Psi$ is type independent, including on false certificates. Consequently each reset preserves the original relative type prior $p$.
+
+For a valid certificate of output vector $q$, the absorption fraction is $2\Phi>0$, and type $j$ pays fraction $q_j/2$. On a false certificate its payoff is at most $1/(1+\kappa)<1/8$, whereas every honest payoff is at least $1/8$. Registers on false outputs still lie in $[0,1]$. Malformed and incomplete portions add no acceptance. Summing round inequalities, as in \cref{lem:allwords}, and repeating a valid certificate, as in \cref{lem:repeat}, proves
+\begin{equation}\label{eq:fixed-pfa-value}
+ V(p)=\frac12\sup_{i,s}\sum_{j=0}^4p_jq_j(i,s).
+\end{equation}
+No reset row contains $p$: each type has its own fixed reset distribution. This is the change required to fix the hardware rather than only its size.
+
+For rational $y$ at an address and $t\in[0,2]$ set $p_j=y_j/8$ for $j=1,2,3$, $p_4=t/8$, and let $p_0$ be the remainder. These are probabilities by the coordinate bounds. Substitution in \eqref{eq:fixed-pfa-value} gives
+\[
+ V(p)=[a+B(F(y)+t)]/2.
+\]
+Choose a bin $k$ with $k\delta_e\le\alpha_e\le(k+1)\delta_e$, using the first or last bin at endpoints. At its address take $t=1+k\delta_e-\|y_{ek}\|^2\in[0,2]$. The value becomes $[a+B(1+\alpha_e)]/2$. Hence all left-c.e.\ targets in the calibrated interval
+\[
+ I=[33/128,17/64]
+\]
+occur with fixed matrices. Given any $\alpha\in(0,1)$ choose rational $d>0$ small and rational $c\ge0$ with $c+d\le1$ and $(\alpha-c)/d\in\operatorname{int}I$; density supplies $c$ after taking $d<\min(\alpha,1-\alpha)/2$. Affine normalization is left-c.e.\ and therefore has an index in our enumeration. Put mass $d$ on its calibrated start, mass $c$ on an added accepting sink and the remaining mass on a rejecting sink. The value is $\alpha$. The sinks alone realize endpoints. All these sinks and transitions are fixed. \Cref{lem:binary} makes the alphabet binary without changing its matrices as the prior varies. Every rational prior conversely has a left-c.e.\ value by \cref{prop:easy}.
+\end{proof}
+
+Rote's fixed-matrix emptiness theorem \cite{Rot25} concerns undecidability of a strict threshold with the initial distribution as input. The preceding theorem concerns the entire set of numerical suprema, and does not follow just from that undecidability statement.
+
+\subsection{One fixed quantum apparatus}
+
+\begin{lemma}[rational four squares]\label{lem:rational-four-squares}
+Every nonnegative rational is the squared norm of a rational vector of length four, and such a vector can be found effectively.
+\end{lemma}
+\begin{proof}
+The quaternion norm $N(x)=\sum_{j=1}^4x_j^2$ is multiplicative, by $x\bar x=N(x)$ and reversal of products under conjugation. It suffices to represent primes. The prime two is immediate. For an odd prime $p$, the two residue sets $\{x^2:0\le x\le(p-1)/2\}$ and $\{-1-y^2:0\le y\le(p-1)/2\}$ each have $(p+1)/2$ elements and intersect. Thus $mp=x^2+y^2+1$ for some $1\le m<p$.
+
+Minimize the positive multiplier $m$ among all four-square representations $mp=N(X)$. If $m$ is even, pair equal-parity coordinates and replace each pair $(s,t)$ by $((s+t)/2,(s-t)/2)$. There are an even number of odd coordinates, so this gives integer coordinates of norm $mp/2$, a contradiction. For odd $m>1$, choose centered residues $R$ of $X$ modulo $m$. Then $N(R)=mm'$ with $0\le m'<m$, since $|R_j|\le(m-1)/2$. The case $R=0$ would imply $m\mid p$, impossible for $1<m<p$. The quaternion $X\bar R$ is coordinatewise divisible by $m$, because modulo $m$ it is the scalar $N(R)$. Its quotient has norm $pm'$, contradicting minimality. Hence $m=1$. Multiply prime representations to obtain any nonnegative integer. To represent $u/v$, represent the integer $uv$ and divide the four coordinates by $v$. Exhaustive finite integer search finds the representation, proving effectivity.
+\end{proof}
+
+\begin{theorem}[fixed rational pure quantum starts]\label{thm:fixed-quantum}
+One fixed rational KW apparatus with two real rational orthogonal letters, fixed coordinate measurement and rejecting right marker has exactly the full left-c.e.\ spectrum over its rational real unit initial live vectors. Its continuing blocks have the permutation and partial-isometry forms of \cref{lem:kw-completion}.
+\end{theorem}
+\begin{proof}
+Tensor each live phase of \cref{thm:projection} with a $d$-dimensional reference. Before read all continuing operations act as $I\otimes T$. At read accept the rational Bell-line projector $\Omega\Omega^t/d$ on reference tensored with logical register, where $\Omega=\sum_j e_j\otimes e_j$; reject its orthogonal complement there, and continue reference tensored with reservoir to reset. On $u\otimes x$ acceptance is $|u^tx|^2/d$, while terminal absorption is $\|x\|^2$. On continuation the same reference factor $u$ remains. Therefore for each word acceptance is precisely the analyzer-$u$ probability divided by $d$, with unchanged live evolution. \Cref{thm:projection} gives work value
+\begin{equation}\label{eq:bell-work-value}
+ W(u)=\bigl[\gamma^4+(1-\gamma^4)\sup_w\|P_{L_w}u\|^2\bigr]/d.
+\end{equation}
+The rational projector is its own Gram factor; no gate entry $1/\sqrt d$ is required. Tensoring and rational completion preserve the required model.
+
+Use the addresses of \cref{lem:addresses}, padded with zeros, and put $p_0=9/25$, $\kappa=1/16$. A single fixed program dovetails over all $i,s$ and rational nonnegative circle points $(a,b)$, emitting
+\[
+ v=(au_i,b),\qquad a^2+b^2=1,
+\]
+when $p_0\le a^2<p_0+\kappa b_i$ is witnessed by a lower approximant; also emit $(a,b)=(3/5,4/5)$ at every address. Rational circle points are dense, by the parametrization $((1-t^2)/(1+t^2),2t/(1+t^2))$. The own-address overlap supremum is $p_0+\kappa b_i$. For $i\ne j$, the overlap of a ray from address $i$ against analyzer $u_j$ is at most
+\[
+ (p_0+\kappa\delta_i)(1-\delta_i/2)\le p_0,
+\]
+since $\kappa\le p_0/2$.
+
+Convert each emitted rational vector to five dyadic fields by multiplying by a common integer denominator and dividing all its integer coordinates by one sufficiently large power of two. This preserves its nonzero ray and makes each field less than one. Use the multi-field verifier of \cref{sec:history-graph}, with $d=7$ and $D=8$, final ray $(z_1,\ldots,z_5,gDE,0)$. False-history overlaps are at most $5/69<p_0$. Thus the complete projective supremum on analyzer $u_i$ is exactly $p_0+\kappa b_i$. Fix $\gamma=1/2$. The entire graph, its initial logical direction and its letter maps are now fixed.
+
+Add a one-time initialization phase with work space and separate four-coordinate yes and no sectors. Its launch maps work isometrically to reference tensored with reset reservoir, accepts the yes sector and rejects the no sector; every other operation rejects this initial phase. Work never returns there. A rational preparation with work amplitude $h$, yes mass $c$ and no mass $1-h^2-c$ consequently has value $c+h^2W(u)$. \Cref{lem:rational-four-squares} supplies rational amplitudes for these masses.
+
+Take $h=1/2$ and define
+\[
+ C=\frac{\gamma^4+(1-\gamma^4)p_0}{4d}=\frac1{70},\qquad
+ \eta=\frac{\kappa(1-\gamma^4)}{4d}=\frac{15}{7168}.
+\]
+At address $(e,k)$ put $c=\eta k\delta_e$. The value is $C+\eta(k\delta_e+b_i)$, hence $C+\eta\alpha_e$ in a correct bin. All masses are nonnegative and sum to one. This realizes every left-c.e.\ real in $[C,C+\eta]$.
+
+Add one further fixed outer initialization of the same kind. For $\alpha\in(0,1)$ choose a small positive rational square $h^2$ and rational $c\ge0$ such that $c+h^2\le1$ and $(\alpha-c)/h^2\in(C,C+\eta)$. Rational density makes this possible. Give work the amplitude $h$ times the entire inner preparation, and choose four-square witnesses for the yes and no masses. The value is $\alpha$; pure yes or no realizes the endpoints. Every operation again has projection effects and a partial-isometry continuing block. Binary conversion completes the construction; the start occupies copy zero. Conversely word enumeration gives a left-c.e.\ value for every rational start.
+\end{proof}
+
+No closed-interval selector degree for this particular Bell-read hardware is asserted. The proofs below use its explicitly established interior calibration only.

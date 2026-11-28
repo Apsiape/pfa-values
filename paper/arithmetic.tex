@@ -1,0 +1,67 @@
+\section{Isolation, density and arithmetic index sets}\label{sec:arithmetic}
+
+All completeness assertions use computable many-one reductions on finite descriptions. A $\Sigma^0_k$ predicate has $k$ alternating number-quantifier blocks beginning existentially and a decidable matrix; $\Pi^0_k$ denotes its complement class. Algebraic numbers are represented effectively by polynomials and isolators. Strict comparisons between a computable real and a rational are semidecidable, by certified approximations with a strict margin.
+
+\begin{lemma}[interval closure]\label{lem:interval-closure}
+Uniformly from any machine constructed in \cref{thm:kw-spectrum}, a rational binary machine of fixed size can be built for which the closure of the set of finite-word probabilities is exactly $[0,V]$. It retains the basis start, rejecting marker and continuing-block restrictions.
+\end{lemma}
+\begin{proof}
+Add a one-time two-dimensional prephase with basis start. Its rotation letter is the $3/5,4/5$ rotation; its launch maps its first coordinate to the old start and rejects the second. Other old letters reject this phase; prephase operations reject the old space. The old reset never returns to the prephase. Every probability is zero or $\cos^2(n\theta)P(w)$, where the cosine-square factors are dense in $[0,1]$. No probability exceeds $V$. For $s<V$, take an old word of probability greater than $s$ and approximate the requisite factor; approach $V$ with unattenuated old words. This gives the entire closure, also at $V=0$. Rational completion and binary conversion preserve word probabilities and therefore the closure.
+\end{proof}
+
+\begin{theorem}[value one and isolation]\label{thm:kw-arithmetic}
+For rational one-way KW automata the following yes-index sets are $\Pi^0_2$-complete: value one; nonisolation of a specified cutpoint, already at the fixed cutpoint $1/2$; and density of the finite-word probabilities in $[0,1]$. Isolation of a specified cutpoint, and existence of an isolated real cutpoint in $[0,1]$, are $\Sigma^0_2$-complete. Hardness holds for real rational orthogonal binary automata of one fixed size, with basis start and rejecting right marker. The upper bounds, and hence the completeness statements, hold also for algebraic descriptions and algebraic cutpoints. For the specified-cutpoint upper bound a computable cutpoint suffices.
+\end{theorem}
+\begin{proof}
+Writing $f(w)$ for finite-word acceptance, the three upper bounds are
+\begin{align*}
+ V=1&\iff\forall n\,\exists w\quad f(w)>1-2^{-n},\\
+ \lambda\text{ nonisolated}&\iff\forall n\,\exists w\quad |f(w)-\lambda|<2^{-n},\\
+ \{f(w)\}\text{ dense}&\iff\forall I\,\exists w\quad f(w)\in I,
+\end{align*}
+where $I$ ranges over rational open subintervals of $(0,1)$. Exact algebraic comparison, or a finite witness to a strict computable-real comparison, gives the claimed quantifier form. An isolated real cutpoint exists precisely when the closure of the probability set is not $[0,1]$. Indeed a nonempty relative open complement contains an interior rational interval. This also shows that allowing cutpoints in $(0,1)$ instead gives the identical existence question.
+
+For hardness take any decidable relation $R(e,j,k)$ and put
+\[
+ m_s=\max\{m\le s:(\forall j<m)(\exists k\le s)R(e,j,k)\}.
+\]
+This is nondecreasing and unbounded exactly when $\forall j\exists k\,R(e,j,k)$. Compile the lower name $1-2^{-m_s-1}$ with supplied bound $1/4$, and apply \cref{lem:interval-closure}. Its value equals one, and its probability set is dense in $[0,1]$, exactly in the unbounded case. For nonisolation at $1/2$ use instead the name $1/2-2^{-m_s-2}$ and bound $1/8$. Its probability closure reaches $1/2$ exactly in that case. These are uniform computable maps of indices and prove all three hardness assertions. Taking complements proves the two isolation classifications.
+\end{proof}
+
+This settles Problems (6) and (7) of Derksen, Jeandel and Koiran \cite[p.~359]{DJK05} for the Kondacs--Watrous measure-many model: isolation of a given threshold, and existence of an isolated threshold. They record there that Problems (1)--(5) were known to be undecidable for this model, by work of Jeandel from 2002, and that the status of (6) and (7) was unknown. Their threshold convention is $[0,1]$; the later survey \cite[Section~4.5.2]{AY15} uses $(0,1)$ for the specified threshold. Hardness at $1/2$ covers both conventions, and the closure argument covers both existence conventions. The conclusion extends to NaQFA and BiQFA, which contain KW acceptance functions, but leaves Latvian values and isolation open.
+
+These are quantum counterparts of classical results, not new PFA isolation theorems: undecidability of PFA cutpoint isolation goes back to Bertoni \cite{Ber75} and Bertoni, Mauri and Torelli \cite{BMT77}, and Chadha, Sistla and Viswanathan proved its $\Sigma^0_2$-completeness \cite{CSV13}; PFA value-one undecidability is due to Gimbert and Oualhadj \cite{GO10}, with the subsequent arithmetic discussion in \cite{Fij14}. We use the explicit $\Pi^0_2$ yes-set formula above; Turing equivalence between a decision problem and a complement does not preserve many-one $\Sigma/\Pi$ polarity. Existing PFA-to-KW strict-cutpoint simulations preserve the sign relative to a threshold, with length-dependent attenuation \cite{AY15,YS09}. Such attenuation need not preserve a gap or a supremum. Our reduction needs the quantitative projection theorem and is not an immediate transfer of classical isolation.
+
+\subsection{Arithmetic of the optimum}
+
+\begin{theorem}\label{thm:kw-number-types}
+For rational KW descriptions, rationality and algebraicity of the value are $\Sigma^0_3$-complete; transcendence and the property of being a Liouville number are $\Pi^0_3$-complete. Hardness already holds in the fixed-size binary class of \cref{thm:kw-spectrum}. Here a Liouville number is irrational and for every $j\ge1$ has a rational $a/b$, $b\ge2$, with $0<|V-a/b|<b^{-j}$.
+\end{theorem}
+\begin{proof}
+Let $v_s$ be the increasing rational word maxima. Equality to any fixed computable algebraic $t$ is $\Pi^0_2$: require all maxima to be at most $t$, and arbitrarily close from below. Enumerating rationals or real algebraic numbers gives the two $\Sigma^0_3$ memberships. Algebraic enumeration and comparison are effective, for example by squarefree integer polynomials with rational isolators. Transcendence is the complement of algebraicity. For fixed $j,a,b$, $V<a/b+b^{-j}$ is $\Sigma^0_2$: some rational strictly below that endpoint bounds every $v_s$. The other strict inequality is c.e. Irrationality excludes equality with $a/b$. Quantifying over all $j$ and the witnessing rationals yields $\Pi^0_3$ for Liouville numbers.
+
+For completeness we recall the movable-marker reduction behind the classical index set $\mathrm{Cof}$ \cite[Chapter~IV, Section~3]{Soa87}; see also \cite[Section~14.8]{Rog67}. Given $\exists i\forall j\exists k\,R(e,i,j,k)$, let each label $i$ have a nondecreasing progress counter, the largest $m\le s$ for which all $j<m$ have witnesses by stage $s$. At stage $s$ maintain one marker for each label $i\le s$. Whenever counter $i$ increases, enumerate into a c.e.\ set $W$ every current marker of label $h\ge i$, cancel them, and assign missing labels distinct fresh values above the stage and all previously issued values. Enumerate every number at most the stage which is not a current marker. Every number outside $W$ is thus a permanent marker. If some counter increases infinitely, only finitely many smaller labels can have permanent markers; $W$ is cofinite. If every counter increases finitely, each label eventually has a permanent marker, so the complement is infinite. All stage operations are finite and effective.
+
+Put $f(n)=(n+3)!$ and
+\[
+ \alpha=\frac34-\sum_{n\notin W}2^{-f(n)}.
+\]
+This is uniformly left-c.e., with a known bound above $1/2$: start with increasing lower estimates for the computable constant $3/4-\sum_n2^{-f(n)}$ and add enumerated terms. The series tail is bounded by twice its first omitted term. A finite complement makes $\alpha$ rational. For an infinite complement, truncate after a missing index $n$. The partial rational has denominator $q=2^{f(n)}$ and strictly positive error at most $2\cdot2^{-f(n+1)}$. These infinitely many distinct rationals approach too fast for a rational limit: a distinct rational of denominator $b$ is at distance at least $1/(bq)$. They are Liouville approximations because $f(n+1)/f(n)=n+4\to\infty$. An irrational algebraic limit of degree $k$ is impossible as well: for an integer polynomial $P$ vanishing at it, $|P(a/q)|\ge q^{-k}$ unless zero, while a bounded derivative gives $|P(a/q)|\le C|\alpha-a/q|$; only finitely many distinct approximants can be roots. Thus the infinite-complement case is transcendental Liouville. Compile with strict lower bound $1/4$. The two alternatives simultaneously prove all four hardness assertions.
+\end{proof}
+
+\begin{theorem}\label{thm:kw-computable-index}
+The rational KW descriptions with a computable value form a $\Sigma^0_3$-complete set, with hardness in the same binary fixed-size class. For any two fixed rational targets $0<a<b\le1$, no uniform algorithm distinguishes devices of value $a$ from those of value $b$, even under that two-value promise.
+\end{theorem}
+\begin{proof}
+The value is computable iff there is a total computable convergence modulus: on input $k$ it returns $n$ such that $v_m\le v_n+2^{-k}$ for every $m$. A computable value supplies a modulus by searching for a maximum close to a two-sided approximation with a strict margin; a modulus supplies two-sided approximations. Thus membership is $\exists e\forall(k,m)\exists t$: by time $t$, program $e(k)$ has returned $n$ and the stated rational inequality holds. The output is unique, so these quantifiers express exactly the required modulus.
+
+For hardness use the progress counters in the preceding proof and the standard $\mathrm{Rec}$ marker diagonalization \cite{Soa87,Rog67}. On assigning a fresh marker $x$ to label $h$, simulate putative characteristic program $h$ on $x$. If it returns zero, enumerate $x$ into $W$ and leave the label finished until injury. If it returns one, reserve $x$ outside $W$ until injury. While the computation is pending, or if it returns any other output, $x$ stays reserved. Each progress increase of counter $i$ cancels all reservations and finished states of labels $h\ge i$, enumerating canceled reservations into $W$ and assigning fresh markers as before; enumerate every unreserved number below the stage. If a counter progresses infinitely, $W$ is cofinite. If every counter progresses finitely, every total characteristic program disagrees with $W$ at its label's final marker, so $W$ is not recursive.
+
+Target
+\[
+ \alpha=\frac14+\frac12\sum_{n\in W}4^{-n-1}.
+\]
+A cofinite $W$ gives a rational value. Conversely a computable $\alpha$ decides $W$ by successive digits: a present digit contributes its full weight, while the later tail is at most one third of that weight, exactly the gap argument of \cref{lem:alphastar}. In the nonrecursive case the value is therefore noncomputable. Compile with $l=1/8$, proving hardness. Finally compile the lower program constant at $a$ until a given computation halts and constant at $b$ thereafter, using $l=a/2$. A uniform promised separator would decide halting.
+\end{proof}
+
+The effective ingredients in these arguments are the uniform lower enumeration of a device's value and the compiler from positive lower names with a supplied strict positive bound. We apply them to the specific bounded-away-from-zero names above; no general assertion that an arbitrary property survives removal of the zero target is needed.
